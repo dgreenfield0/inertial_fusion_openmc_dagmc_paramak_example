@@ -1,0 +1,35 @@
+# Git files
+.git
+.gitignore
+
+# Python cache
+__pycache__
+*.pyc
+*.pyo
+*.pyd
+.Python
+*.so
+*.egg
+*.egg-info
+dist
+build
+
+# Jupyter
+.ipynb_checkpoints
+
+# macOS
+.DS_Store
+
+# IDE
+.vscode
+.idea
+
+# Conda
+.conda
+*.tar.bz2
+
+# Large data files (add your specific patterns)
+*.h5m
+*.h5
+*.vtk
+*.stl

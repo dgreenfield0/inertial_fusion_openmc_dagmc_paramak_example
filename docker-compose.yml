@@ -1,0 +1,31 @@
+services:
+  fusion-env:
+    platform: linux/amd64
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: fusion-openmc-example
+    container_name: fusion-workspace
+    
+    # Mount your project directory
+    volumes:
+      - .:/home/fusion/workspace
+      # Persist conda packages to avoid re-downloading
+      - conda-packages:/home/fusion/miniconda3/pkgs
+    
+    # Keep container running
+    stdin_open: true
+    tty: true
+    
+    # Optional: Expose Jupyter if you want to run notebooks
+    ports:
+      - "8888:8888"
+    
+    # Set working directory
+    working_dir: /home/fusion/workspace
+    
+    # Use bash as default
+    command: /bin/bash
+
+volumes:
+  conda-packages:
