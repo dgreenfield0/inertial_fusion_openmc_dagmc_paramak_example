@@ -18,7 +18,7 @@ This setup uses the following tested, working versions:
 
 * The HTML export function has compatibility issues with current library versions.
 
-* The DAGMC geometry file (`dagmc.h5m`) will be created, though is also borken as it does not render correctly in Paraview
+* The DAGMC geometry file (`dagmc.h5m`) will be created, though is also invalid as it does not render correctly in Paraview
 
 ## Prerequisites
 
