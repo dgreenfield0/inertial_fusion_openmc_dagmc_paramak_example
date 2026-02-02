@@ -41,45 +41,50 @@ This setup uses the following tested, working versions:
    cd your/path/to/inertial_fusion_openmc_dagmc_paramak_example
    ```
 
-3. **Build and start the container:**
+3. **Check out the branch that has the Docker updates:**
+   ```bash
+   git checkout docker_linux_setup
+   ```
+
+4. **Build and start the container:**
    ```bash
    docker-compose up -d --build
    ```
 
-4. **Enter the container:**
+5. **Enter the container:**
    ```bash
    docker-compose exec fusion-env bash
    ```
 
-5. **You're now in the Linux environment! The conda environment is pre-activated.**
+6. **You're now in the Linux environment! The conda environment is pre-activated.**
    ```bash
    # Verify you're in the right environment
    conda info --envs
    ```
 
-6. **Run the DAGMC model example:**
+7. **Run the DAGMC model example:**
    ```bash
    python 1_creation_of_dagmc_geometry.py
    ```
-7. **Output from 1_creation_of_dagmc_geometry**
+8. **Output from 1_creation_of_dagmc_geometry**
     * Note the error in the output for the HMTL document.
       ```
       AttributeError: 'OCP.Poly.Poly_Triangulation' object has no attribute 'Nodes'
       ```
    * The file `dagmc.h5m` has been created.
 
-8. **Convert the h5m file to a vtk file to view in [Paraview](https://www.paraview.org/)**
+9. **Convert the h5m file to a vtk file to view in [Paraview](https://www.paraview.org/)**
    ```
    mbconvert dagmc.h5m dagmc.vtk
    paraview dagmc.vtk
    ```
 
-9. **When you're done, exit the container:**
+10. **When you're done, exit the container:**
    ```bash
    exit
    ```
 
-10. **Stop the container:**
+11. **Stop the container:**
    ```bash
    docker-compose down
    ```
